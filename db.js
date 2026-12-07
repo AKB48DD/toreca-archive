@@ -22,3 +22,10 @@ export function clean(packs){return packs.map(p=>({...p,cards:p.cards.map(({disp
 export async function getSeed(){return seed()}
 
 export async function deletePacks(names){if(!online)return;for(const name of names)await req('/rest/v1/toreca_packs?name=eq.'+encodeURIComponent(name),{method:'DELETE',headers:{Prefer:'return=minimal'}},true)}
+
+// Catalog metadata contains public presentation assets only.
+export async function loadMeta(){if(!online)return JSON.parse(localStorage.getItem('toreca-meta')||'[]');return await req('/rest/v1/toreca_catalog_meta?select=kind,name,data&order=name.asc')||[]}
+export async function saveMeta(row){if(!online){let a=await loadMeta();localStorage.setItem('toreca-meta',JSON.stringify([...a.filter(x=>x.kind!==row.kind||x.name!==row.name),row]));return}await req('/rest/v1/toreca_catalog_meta?on_conflict=kind,name',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(row)},true)}
+export async function deleteMeta(kind,name){if(!online){localStorage.setItem('toreca-meta',JSON.stringify((await loadMeta()).filter(x=>x.kind!==kind||x.name!==name)));return}await req('/rest/v1/toreca_catalog_meta?kind=eq.'+encodeURIComponent(kind)+'&name=eq.'+encodeURIComponent(name),{method:'DELETE'},true)}
+export async function metaURL(value){if(typeof value!=='string')return '';if(value.startsWith('storage:'))return displayURL({image:value});return /^https:\/\//i.test(value)||(!online&&/^data:image\/(jpeg|png|webp|gif|avif);base64,/.test(value))?value:''}
+export async function hydrateMeta(rows){return Promise.all(rows.map(async r=>({...r,data:{...r.data,avatarURL:await metaURL(r.data?.avatar),coverURL:await metaURL(r.data?.cover)}})))}
