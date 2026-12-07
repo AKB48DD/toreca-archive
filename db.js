@@ -9,8 +9,8 @@ function localDB(){return new Promise((res,rej)=>{let r=indexedDB.open('toreca-a
 async function localGet(){let d=await localDB();return new Promise((res,rej)=>{let t=d.transaction('store'),r=t.objectStore('store').get('packs');r.onsuccess=()=>{d.close();res(r.result)};r.onerror=()=>{d.close();rej(r.error)}})}
 async function localPut(p){let d=await localDB();return new Promise((res,rej)=>{let t=d.transaction('store','readwrite');t.objectStore('store').put(p,'packs');t.oncomplete=()=>{d.close();res()};t.onerror=()=>{d.close();rej(t.error)}})}
 async function req(path,opt={},auth=false){let r=await fetch(url+path,{...opt,headers:{apikey:key,...(auth?{Authorization:'Bearer '+token}:key.startsWith('eyJ')?{Authorization:'Bearer '+key}:{}),'Content-Type':'application/json',...opt.headers}});if(!r.ok)throw Error('서버 오류 '+r.status+' '+(await r.text()).slice(0,180));return r.status===204?null:r.json()}
-export async function load(admin=false){if(!online)return (await localGet())||await seed();let rows=await req('/rest/v1/'+(admin?'toreca_packs':'toreca_public')+'?select=*&order=created_at.asc',{},admin);return rows.map(r=>r.data)}
-export async function persist(packs){if(!online)return localPut(packs);await req('/rest/v1/toreca_packs?on_conflict=name',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(packs.map(p=>({name:p.pack,data:p})))},true)}
+export async function load(admin=false){if(!online)return (await localGet())||[];let rows=await req('/rest/v1/'+(admin?'toreca_packs':'toreca_public')+'?select=*&order=created_at.asc',{},admin);return rows.map(r=>r.data)}
+export async function persist(packs){if(!online)return localPut(packs);if(!packs.length)return;await req('/rest/v1/toreca_packs?on_conflict=name',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(packs.map(p=>({name:p.pack,data:p})))},true)}
 export async function login(email,password){let r=await req('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});token=r.access_token;sessionStorage.setItem('toreca-token',token);await verify()}
 export async function verify(){if(!online)return true;if(!token)return false;try{let r=await req('/rest/v1/toreca_admins?select=user_id',{},true);return r.length>0}catch{return false}}
 export function logout(){token='';sessionStorage.removeItem('toreca-token')}
@@ -20,3 +20,5 @@ export async function approve(c,value){if(online&&c.image?.startsWith('storage:'
 export async function hydrate(packs,admin=false){for(let p of packs)for(let c of p.cards)if(c.image?.startsWith('storage:')&&(admin||c.approved)){try{c.display=await displayURL(c,admin)}catch{}}return packs}
 export function clean(packs){return packs.map(p=>({...p,cards:p.cards.map(({display,...c})=>c)}))}
 export async function getSeed(){return seed()}
+
+export async function deletePacks(names){if(!online)return;for(const name of names)await req('/rest/v1/toreca_packs?name=eq.'+encodeURIComponent(name),{method:'DELETE',headers:{Prefer:'return=minimal'}},true)}
