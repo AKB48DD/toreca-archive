@@ -1,0 +1,342 @@
+{
+  "packs": [
+    {
+      "pack": "CUTIE STREET『ご褒美しよっ！』MVカードパック",
+      "total": 24,
+      "owned": 1,
+      "missing": 23,
+      "stars": [
+        [
+          5,
+          0,
+          8
+        ],
+        [
+          4,
+          0,
+          8
+        ],
+        [
+          3,
+          1,
+          8
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "cards": [
+        {
+          "name": "梅田みゆ",
+          "star": 3,
+          "owned": 1,
+          "image": null,
+          "id": "cd_0270303242",
+          "width": 828,
+          "height": 1154,
+          "order": 1,
+          "approved": false
+        },
+        {
+          "name": "古澤里紗",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 2,
+          "approved": false
+        },
+        {
+          "name": "古澤里紗",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 3,
+          "approved": false
+        },
+        {
+          "name": "古澤里紗",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 4,
+          "approved": false
+        },
+        {
+          "name": "佐野愛花",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 5,
+          "approved": false
+        },
+        {
+          "name": "佐野愛花",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 6,
+          "approved": false
+        },
+        {
+          "name": "佐野愛花",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 7,
+          "approved": false
+        },
+        {
+          "name": "板倉可奈",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 8,
+          "approved": false
+        },
+        {
+          "name": "板倉可奈",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 9,
+          "approved": false
+        },
+        {
+          "name": "板倉可奈",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 10,
+          "approved": false
+        },
+        {
+          "name": "増田彩乃",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 11,
+          "approved": false
+        },
+        {
+          "name": "増田彩乃",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 12,
+          "approved": false
+        },
+        {
+          "name": "増田彩乃",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 13,
+          "approved": false
+        },
+        {
+          "name": "川本笑瑠",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 14,
+          "approved": false
+        },
+        {
+          "name": "川本笑瑠",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 15,
+          "approved": false
+        },
+        {
+          "name": "川本笑瑠",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 16,
+          "approved": false
+        },
+        {
+          "name": "梅田みゆ",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 17,
+          "approved": false
+        },
+        {
+          "name": "梅田みゆ",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 18,
+          "approved": false
+        },
+        {
+          "name": "真鍋凪咲",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 19,
+          "approved": false
+        },
+        {
+          "name": "真鍋凪咲",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 20,
+          "approved": false
+        },
+        {
+          "name": "真鍋凪咲",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 21,
+          "approved": false
+        },
+        {
+          "name": "桜庭遥花",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 22,
+          "approved": false
+        },
+        {
+          "name": "桜庭遥花",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 23,
+          "approved": false
+        },
+        {
+          "name": "桜庭遥花",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 24,
+          "approved": false
+        }
+      ]
+    },
+    {
+      "pack": "月足天音 生誕祭2026ライブカードパック",
+      "total": 10,
+      "owned": 1,
+      "missing": 9,
+      "stars": [
+        [
+          5,
+          0,
+          3
+        ],
+        [
+          4,
+          1,
+          4
+        ],
+        [
+          3,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "cards": [
+        {
+          "name": "月足天音",
+          "star": 4,
+          "owned": 1,
+          "image": null,
+          "id": "cd_0010403206",
+          "width": 828,
+          "height": 1154,
+          "order": 1,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 2,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 3,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 5,
+          "owned": 0,
+          "image": null,
+          "order": 4,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 5,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 6,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 4,
+          "owned": 0,
+          "image": null,
+          "order": 7,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 8,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 9,
+          "approved": false
+        },
+        {
+          "name": "月足天音",
+          "star": 3,
+          "owned": 0,
+          "image": null,
+          "order": 10,
+          "approved": false
+        }
+      ]
+    }
+  ]
+}
