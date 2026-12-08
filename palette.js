@@ -1,4 +1,4 @@
 export const groups=[['CUTIE STREET','#F8F4EC','#F4EFD5'],['KAWAII LAB. MATES','#E4F2EE','#BFE7DC'],['KAWAII LAB. SOUTH','#F4D2C7','#EB8865'],['SWEET STEADY','#F0ECE8','#E4CFC4'],['FRUITS ZIPPER','#A4A4A4','#050505'],['MORE STAR','#F2E7DB','#E5BFA1'],['CANDY TUNE','#E3E7ED','#B4C7D3']];
-export const members=[['노랑','#EDECAD','#D7D924'],['빨강','#F8BBBB','#F7484A'],['민트','#B9EDD7','#46D89B'],['주황','#F8D9C3','#F9A262'],['파랑','#AAB0DC','#152C9F'],['보라','#E8C6EF','#CB6AE4'],['하늘','#BDEAF1','#52CAEB'],['분홍','#F8CADC','#F873A5'],['파스텔 민트','#E4F2EE','#BDE8DC'],['코랄','#F3D1C6','#EB8867']];
+export const members=[['노랑','#EDECAD','#D7D924'],['빨강','#F8BBBB','#F7484A'],['민트','#B9EDD7','#46D89B'],['주황','#F8D9C3','#F9A262'],['파랑','#AAB0DC','#152C9F'],['보라','#E8C6EF','#CB6AE4'],['하늘','#BDEAF1','#52CAEB'],['분홍','#F8CADC','#F873A5'],['파스텔 민트','#E4F2EE','#BDE8DC'],['코랄','#F3D1C6','#EB8867'],['실버','#E5E5E5','#BDBDBD']];
 const cs=['古澤里紗','佐野愛花','板倉可奈','川本笑瑠','増田彩乃','真鍋凪咲','梅田みゆ','桜庭遥花'];
-export function defaultColors(kind,name){let p=kind==='group'?groups.find(x=>x[0]===name):kind==='member'?members[cs.indexOf(name)]:null;return p?p.slice(1):['#F5E4ED','#B94F8B']}
+export function defaultColors(kind,name){let p=kind==='group'?groups.find(x=>x[0]===name):kind==='member'?members[name==='中山こはく'?10:cs.indexOf(name)]:null;return p?p.slice(1):['#F5E4ED','#B94F8B']}
