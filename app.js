@@ -1,8 +1,11 @@
-import{load,hydrate,el,photo,stats,imageOK,flatten,groupOf}from './db.js?v=21';
+import{load,hydrate,el,photo,imageOK,flatten,groupOf}from './db.js?v=21';
 const $=s=>document.getElementById(s);let packs=[],tab='all',selectedKey='';
 function fillSelect(sel,label,items){
   let arr=Array.isArray(items)?items:[];
   sel.replaceChildren(new Option(label,''),...arr.map(v=>typeof v==='object'&&v!==null?new Option(v.label??v.value,v.value):new Option(String(v),String(v))));
+}
+function fillStats(box,items){
+  box.replaceChildren(...items.map(([k,v])=>{let d=el('div'),s=el('span','',k),b=el('b','',v);d.append(s,b);return d}));
 }
 const GROUPS=['CUTIE STREET','CANDY TUNE','MORE STAR','FRUITS ZIPPER','SWEET STEADY','KAWAII LAB. MATES','KAWAII LAB. SOUTH'];
 const MEMBERS={'CUTIE STREET':['古澤里紗','佐野愛花','板倉可奈','増田彩乃','川本笑瑠','梅田みゆ','真鍋凪咲','桜庭遥花'],'CANDY TUNE':['桐原美月','福山梨乃','小川奈々子','南なつ','立花琴未','宮野静','村川緋杏'],'MORE STAR':['新井心菜','遠藤まりん','笹原なな花','鈴木花梨','高梨ゆな','中山こハく','萩田そら','森田あみ','山本るしあ'],'FRUITS ZIPPER':['月足天音','鎮西寿々歌','櫻井優衣','仲川瑠夏','真中まな','松本かれん','早瀬ノエル'],'SWEET STEADY':['奥田彩友','音井結衣','栗田なつか','塩川莉世','庄司なぎさ','白石まゆみ','山内咲奈'],'KAWAII LAB. MATES':['橋本けい','鈴木まなみ','加藤好美','辻りりか','嶋崎かるな','横山かのん','中川心','阿部かれん','大森美優','鈴木あいり'],'KAWAII LAB. SOUTH':['門倉彩花','松田奈々','森野めね','大川世莉','鶴田美月','濵嵜愛子','澤村いろは','有村心晴']};
@@ -146,7 +149,7 @@ function renderCollectionUI(cards){
 function render(){
   renderTabs();
   let all=visibleCards();
-  stats($('stats'),[['카드팩',packs.length+'개'],['전체 카드',all.length+'종'],['공개 이미지',all.filter(imageOK).length+'종']]);
+  fillStats($('stats'),[['카드팩',packs.length+'개'],['전체 카드',all.length+'종'],['공개 이미지',all.filter(imageOK).length+'종']]);
   renderCollectionUI(all);
   let q=$('search').value.trim().toLowerCase(),g=$('group').value,m=$('member').value,pk=$('pack').value,st=$('star').value,im=$('imagefilter').value,sort=$('sort').value;
   let list=all.filter(c=>(!q||c.name.toLowerCase().includes(q)||c.pack.toLowerCase().includes(q))&&(!g||(c.group||groupOf(c.name))===g)&&(!m||c.name===m)&&(!pk||c.pack===pk)&&(!st||String(c.star)===st)&&(!im||(im==='yes'?imageOK(c):!imageOK(c))));
