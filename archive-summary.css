@@ -135,3 +135,28 @@ body.catalog21 #summary21 .archiveSummary25[data-kind=group][data-photo-pc-mode=
 body.studio #previewViewport25[data-mode=pc] #preview21:is([data-kind=group],[data-kind=member]){min-height:272px}
 body.catalog21 #selector21{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
 body.catalog21 #selector21::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* V2.5.6: shared proportional summary geometry, preserving saved device photo adjustments. */
+body.catalog21 #summary21 .archiveSummary25:is([data-kind=group],[data-kind=member]),
+body.studio #previewViewport25[data-mode] #preview21:is([data-kind=group],[data-kind=member]){
+ aspect-ratio:2 / 1;min-height:50cqw;grid-template-rows:minmax(0,1fr);
+}
+body.catalog21 #summary21 .archiveSummary25:is([data-kind=group],[data-kind=member]) .summaryBody21,
+body.studio #previewViewport25[data-mode] #preview21:is([data-kind=group],[data-kind=member]) .summaryBody21{
+ padding:3.3cqw 2.8cqw 2cqw 2cqw;align-self:stretch;
+}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .summaryBody21 h2{font-size:3.9cqw;margin:0 0 2cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .summaryTotal24{gap:1cqw 2cqw;margin-bottom:2.5cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .summaryTotal24 strong{font-size:5.9cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .summaryTotal24 small{font-size:2.8cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .rarityCaption24{font-size:2.6cqw;margin-bottom:1.2cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .rarity21{grid-template-columns:13.5cqw minmax(0,1fr) auto;gap:1.5cqw;margin:1.7cqw 0}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .rarity21 .stars{font-size:2.9cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .rarity21 small{font-size:2.7cqw}
+:is(body.catalog21 #summary21 .archiveSummary25,body.studio #previewViewport25[data-mode] #preview21):is([data-kind=group],[data-kind=member]) .track21{height:1.7cqw}
+@media(min-width:700px){
+ body.catalog21 #summary21 .archiveSummary25[data-kind=member]{--member-photo-width:var(--photo-pc-info,31%)}
+ body.catalog21 #summary21 .archiveSummary25[data-kind=group]{--member-photo-width:var(--photo-pc-info,47%)}
+}
+body.studio #previewViewport25[data-mode=pc] #preview21[data-kind=member]{--member-photo-width:var(--photo-pc-info,31%)}
+body.studio #previewViewport25[data-mode=pc] #preview21[data-kind=group]{--member-photo-width:var(--photo-pc-info,47%)}
