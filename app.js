@@ -1,5 +1,9 @@
-import{load,hydrate,el,photo,stats,options,imageOK,flatten,groupOf}from './db.js?v=21';
+import{load,hydrate,el,photo,stats,imageOK,flatten,groupOf}from './db.js?v=21';
 const $=s=>document.getElementById(s);let packs=[],tab='all',selectedKey='';
+function fillSelect(sel,label,items){
+  let arr=Array.isArray(items)?items:[];
+  sel.replaceChildren(new Option(label,''),...arr.map(v=>typeof v==='object'&&v!==null?new Option(v.label??v.value,v.value):new Option(String(v),String(v))));
+}
 const GROUPS=['CUTIE STREET','CANDY TUNE','MORE STAR','FRUITS ZIPPER','SWEET STEADY','KAWAII LAB. MATES','KAWAII LAB. SOUTH'];
 const MEMBERS={'CUTIE STREET':['古澤里紗','佐野愛花','板倉可奈','増田彩乃','川本笑瑠','梅田みゆ','真鍋凪咲','桜庭遥花'],'CANDY TUNE':['桐原美月','福山梨乃','小川奈々子','南なつ','立花琴未','宮野静','村川緋杏'],'MORE STAR':['新井心菜','遠藤まりん','笹原なな花','鈴木花梨','高梨ゆな','中山こハく','萩田そら','森田あみ','山本るしあ'],'FRUITS ZIPPER':['月足天音','鎮西寿々歌','櫻井優衣','仲川瑠夏','真中まな','松本かれん','早瀬ノエル'],'SWEET STEADY':['奥田彩友','音井結衣','栗田なつか','塩川莉世','庄司なぎさ','白石まゆみ','山内咲奈'],'KAWAII LAB. MATES':['橋本けい','鈴木まなみ','加藤好美','辻りりか','嶋崎かるな','横山かのん','中川心','阿部かれん','大森美優','鈴木あいり'],'KAWAII LAB. SOUTH':['門倉彩花','松田奈々','森野めね','大川世莉','鶴田美月','濵嵜愛子','澤村いろは','有村心晴']};
 const THEMES={
@@ -177,9 +181,9 @@ $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
   try{
     packs=await hydrate(await load());
     let all=visibleCards();
-    options($('group'),[...new Set(all.map(c=>c.group||groupOf(c.name)))],'전체 그룹');
-    options($('member'),[...new Set(all.map(c=>c.name))],'전체 멤버');
-    options($('pack'),packs.map(p=>p.pack),'전체 팩');
+    fillSelect($('group'),'전체 그룹',[...new Set(all.map(c=>c.group||groupOf(c.name)))]);
+    fillSelect($('member'),'전체 멤버',[...new Set(all.map(c=>c.name))]);
+    fillSelect($('pack'),'전체 팩',packs.map(p=>p.pack));
     render();
   }catch(e){showNotice(e.message)}
 })();
