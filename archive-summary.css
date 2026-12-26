@@ -62,3 +62,17 @@
 .studio #previewViewport25 .avatarSample21{display:flex;justify-content:flex-start;padding:5px 3px 7px;margin:0 0 14px}
 @container avatar25 (min-width:660px){.studio #previewViewport25 .avatarSample21{margin-bottom:20px}}
 .studio #previewViewport25 #preview21{margin-bottom:0}
+
+/* V2.5.1 — desktop member portrait: narrower column with a height-oriented photo.
+   Group and pack summaries, and the compact/mobile layout, remain unchanged. */
+@container summary25 (min-width:660px){
+ :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member]{
+  grid-template-columns:minmax(0,26%) minmax(0,74%);min-height:250px;
+ }
+ :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member] .portrait21{overflow:hidden}
+ :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member] .portrait21 img{
+  left:50%;right:auto;width:157.7%;max-width:none;height:100%;object-fit:contain;
+  transform:translate(calc(-50% + var(--photo-x,0%)),var(--photo-y,0%)) scale(var(--photo-scale,1));
+  transform-origin:center bottom;
+ }
+}
