@@ -203,3 +203,9 @@ body.studio #previewViewport25[data-mode=mobile] #preview21:is([data-kind=group]
 .catalog21 .packBack21{border-radius:50%;width:32px;height:32px;padding:0;align-self:center}
 .studio .previewScroll25{overflow:hidden;min-width:0}
 .studio #previewViewport25{max-width:100%}
+
+/* V3.0.2: pack-only proportional layout refinement */
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack]{box-sizing:border-box;aspect-ratio:2/1;grid-template-rows:24cqw minmax(0,1fr);min-height:0}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .portrait21 img{padding:0;transform:scale(1.22);transform-origin:center}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .summaryBody21{padding:0 1cqw 1cqw;min-height:0;display:flex;flex-direction:column;justify-content:center}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .rarity21{grid-template-columns:15cqw minmax(0,1fr) 9cqw;gap:2cqw;margin:.8cqw 0}
