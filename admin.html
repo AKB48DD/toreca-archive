@@ -47,7 +47,7 @@
 
     <div id="notice" class="notice" hidden></div>
 
-    <section id="loginBox" class="panel">
+    <section id="login" class="panel" hidden>
       <div class="row">
         <div>
           <h2>관리자 로그인</h2>
@@ -61,18 +61,18 @@
       </form>
     </section>
 
-    <div id="adminApp" hidden>
+    <div id="workspace" hidden>
       <section class="panel">
         <div class="row">
           <h2>데이터 관리</h2>
-          <button id="logoutBtn" type="button" class="quiet">로그아웃</button>
+          <button id="logout" type="button" class="quiet">로그아웃</button>
         </div>
         <div id="adminStats" class="stats"></div>
         <div class="actions">
-          <label class="primary button" for="importFile">JSON 가져오기</label>
-          <input id="importFile" type="file" accept=".json,application/json" hidden>
-          <button id="exportBtn" type="button" class="ghost">백업 JSON</button>
-          <button id="resetBtn" type="button" class="danger full">전체 초기화</button>
+          <label class="primary button" for="import">JSON 가져오기</label>
+          <input id="import" type="file" accept=".json,application/json" multiple hidden>
+          <button id="export" type="button" class="ghost">백업 JSON</button>
+          <button id="clearAll" type="button" class="danger full">전체 초기화</button>
         </div>
         <p class="muted">같은 팩의 카드 순서·이름·등급이 일치하는 경우만 병합합니다. 순서가 달라진 팩은 기존 등록 사진 보호를 위해 건너뜁니다.</p>
       </section>
@@ -84,7 +84,26 @@
         <div class="row">
           <h2>카드팩 및 이미지 관리</h2>
         </div>
-        <div id="packList"></div>
+        <div class="filterrow">
+          <select id="adminPack" aria-label="카드팩 선택"></select>
+          <select id="adminFilter" aria-label="상태 필터">
+            <option value="">전체 카드</option>
+            <option value="yes">이미지 등록</option>
+            <option value="no">이미지 미등록</option>
+            <option value="pending">승인 대기</option>
+          </select>
+        </div>
+        <input id="adminSearch" type="search" placeholder="카드 이름 검색">
+        <div class="actions">
+          <label class="button" for="bulk">일괄 이미지 등록</label>
+          <input id="bulk" type="file" accept="image/*" multiple hidden>
+          <button id="renamePack" type="button">팩 이름 수정</button>
+          <label class="button" for="replacePack">팩 JSON 교체</label>
+          <input id="replacePack" type="file" accept=".json,application/json" hidden>
+          <button id="addCard" type="button">카드 추가</button>
+          <button id="deletePack" type="button" class="danger">팩 삭제</button>
+        </div>
+        <div id="adminCards"></div>
       </section>
     </div>
   </main>
