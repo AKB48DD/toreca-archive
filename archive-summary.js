@@ -1,4 +1,4 @@
-import{el,imageOK}from './db.js?v=21';
+import{el,imageOK}from './db.js?v=300';
 import{defaultColors}from './palette.js?v=217';
 function img(src,cls=''){let i=el('img',cls);i.src=src;i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();return i}
 const photoFields=[['photo_scale',50,250,100],['photo_x',-100,100,0],['photo_y',-100,100,0]];
@@ -49,7 +49,7 @@ export function applyPhotoPositions(panel,meta={},kind=panel.dataset.kind||'memb
  for(let mode of ['pc','mobile']){
   const d=modes[mode],f=d.mode==='auto'?d.auto_fit:null,info=f?.info_start??d.info_start,pre='--photo-'+mode+'-';
   for(let [k] of photoFields){let v=d[k];panel.style.setProperty(pre+k.slice(6),k==='photo_scale'?String(v/100):v+'%')}
-  panel.dataset[mode==='pc'?'photoPcMode':'photoMobileMode']=f?'auto':'manual';
+  panel.dataset[mode==='pc'?'photoPcMode':'photoMobileMode']=f?'auto':'manual';panel.dataset[mode==='pc'?'photoPcCustom':'photoMobileCustom']=String(meta.photo_positions?.[mode]?.mode==='manual');
   panel.style.setProperty(pre+'info',info+'%');
   panel.style.setProperty(pre+'stage',(kind==='group'?photoDefault(mode,kind):(mode==='pc'?41.002:40.12))/info*100+'%');
   panel.style.setProperty(pre+'anchor',(kind==='group'?photoDefault(mode,kind)/2:(mode==='pc'?13:17))/info*100+'%');
