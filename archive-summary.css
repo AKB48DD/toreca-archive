@@ -183,3 +183,23 @@ body.studio #previewViewport25[data-mode=mobile] #preview21[data-kind=group][dat
 }
 body.studio #previewViewport25[data-mode=pc] #preview21:is([data-kind=group],[data-kind=member])[data-photo-pc-custom=true]{--member-photo-width:var(--photo-pc-info)}
 body.studio #previewViewport25[data-mode=mobile] #preview21:is([data-kind=group],[data-kind=member])[data-photo-mobile-custom=true]{--member-photo-width:var(--photo-mobile-info)}
+
+/* V3.0.1 pack layout */
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack]{grid-template-columns:1fr 1fr;grid-template-rows:22cqw auto;min-height:0;gap:0;padding:2cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .portrait21 img{padding:2cqw;object-fit:contain}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] > .summaryTotal24{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;gap:1cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .summaryTotal24 strong{font-size:5cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .summaryTotal24 small{font-size:2.8cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .summaryBody21{grid-column:1/-1;background:transparent;padding:0 1cqw 3cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .rarity21{grid-template-columns:12cqw minmax(0,1fr) 9cqw;gap:1.5cqw;margin:1.8cqw 0}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .rarity21 .stars{font-size:2.9cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .rarity21 small{font-size:2.7cqw}
+:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack] .track21{height:1.6cqw}
+.catalog21 .packArt21,.catalog21 .packSwitch21{position:relative;aspect-ratio:2/1;overflow:hidden}
+.catalog21 .packArt21 img,.catalog21 .packSwitch21 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.catalog21 .packTile21{min-width:0}
+.catalog21 .packTile21 small{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catalog21 .packSwitch21{flex:0 0 24%;height:auto;min-width:0}
+.catalog21 .packBack21{border-radius:50%;width:32px;height:32px;padding:0;align-self:center}
+.studio .previewScroll25{overflow:hidden;min-width:0}
+.studio #previewViewport25{max-width:100%}
