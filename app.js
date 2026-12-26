@@ -177,9 +177,9 @@ $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
   try{
     packs=await hydrate(await load());
     let all=visibleCards();
-    options($('group'),'전체 그룹',[...new Set(all.map(c=>c.group||groupOf(c.name)))]);
-    options($('member'),'전체 멤버',[...new Set(all.map(c=>c.name))]);
-    options($('pack'),'전체 팩',packs.map(p=>p.pack));
+    options($('group'),[...new Set(all.map(c=>c.group||groupOf(c.name)))],'전체 그룹');
+    options($('member'),[...new Set(all.map(c=>c.name))],'전체 멤버');
+    options($('pack'),packs.map(p=>p.pack),'전체 팩');
     render();
   }catch(e){showNotice(e.message)}
 })();
