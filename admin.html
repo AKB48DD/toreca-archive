@@ -39,7 +39,7 @@
     <a href="./" class="quiet">공개 도감 ↗</a>
   </header>
   <main>
-    <section class="hero">
+    <section id="adminHero" class="hero">
       <span>ADMINISTRATION</span>
       <h1>카드 관리<span>.</span></h1>
       <p>수집한 JSON을 불러오고 카드별 사진을 등록하세요.</p>
@@ -62,7 +62,9 @@
     </section>
 
     <div id="workspace" hidden>
-      <section class="panel">
+      <nav id="studioNav" class="studioNav" aria-label="관리자 메뉴"></nav>
+
+      <section id="homePanel" class="panel">
         <div class="row">
           <h2>데이터 관리</h2>
           <button id="logout" type="button" class="quiet">로그아웃</button>
@@ -77,33 +79,39 @@
         <p class="muted">같은 팩의 카드 순서·이름·등급이 일치하는 경우만 병합합니다. 순서가 달라진 팩은 기존 등록 사진 보호를 위해 건너뜁니다.</p>
       </section>
 
-      <div id="studioRoot"></div>
-
-      <section class="panel" hidden>
+      <section id="packPanel" class="panel" hidden>
         <div class="row">
           <h2>카드팩 및 이미지 관리</h2>
         </div>
         <div class="filterrow">
           <select id="adminPack" aria-label="카드팩 선택"></select>
-          <select id="adminFilter" aria-label="상태 필터">
-            <option value="">전체 카드</option>
-            <option value="yes">이미지 등록</option>
-            <option value="no">이미지 미등록</option>
-            <option value="pending">승인 대기</option>
-          </select>
         </div>
-        <input id="adminSearch" type="search" placeholder="카드 이름 검색">
         <div class="actions">
-          <label class="button" for="bulk">일괄 이미지 등록</label>
-          <input id="bulk" type="file" accept="image/*" multiple hidden>
           <button id="renamePack" type="button">팩 이름 수정</button>
           <label class="button" for="replacePack">팩 JSON 교체</label>
           <input id="replacePack" type="file" accept=".json,application/json" hidden>
-          <button id="addCard" type="button">카드 추가</button>
           <button id="deletePack" type="button" class="danger">팩 삭제</button>
+        </div>
+        <div id="cardTools" hidden>
+          <div class="filterrow">
+            <select id="adminFilter" aria-label="상태 필터">
+              <option value="">전체 카드</option>
+              <option value="yes">이미지 등록</option>
+              <option value="no">이미지 미등록</option>
+              <option value="pending">승인 대기</option>
+            </select>
+            <input id="adminSearch" type="search" placeholder="카드 이름 검색">
+          </div>
+          <div class="actions">
+            <label class="button" for="bulk">일괄 이미지 등록</label>
+            <input id="bulk" type="file" accept="image/*" multiple hidden>
+            <button id="addCard" type="button">카드 추가</button>
+          </div>
         </div>
         <div id="adminCards"></div>
       </section>
+
+      <section id="designPanel" class="panel" hidden></section>
     </div>
   </main>
 
