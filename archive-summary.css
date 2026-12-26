@@ -63,16 +63,34 @@
 @container avatar25 (min-width:660px){.studio #previewViewport25 .avatarSample21{margin-bottom:20px}}
 .studio #previewViewport25 #preview21{margin-bottom:0}
 
-/* V2.5.1 — desktop member portrait: narrower column with a height-oriented photo.
-   Group and pack summaries, and the compact/mobile layout, remain unchanged. */
-@container summary25 (min-width:660px){
- :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member]{
-  grid-template-columns:minmax(0,26%) minmax(0,74%);min-height:250px;
+/* V2.5.2 · independent mobile/PC coordinates and explicit device layout.
+   The inline grid consumes these variables even when older style rules set grid-template-columns. */
+body.catalog21 #summary21 .archiveSummary25[data-kind=member],
+body.studio #previewViewport25 #preview21[data-kind=member]{
+ --member-photo-width:34%;
+ --photo-scale:var(--photo-mobile-scale,1);
+ --photo-x:var(--photo-mobile-x,0%);
+ --photo-y:var(--photo-mobile-y,0%);
+}
+body.catalog21 #summary21 .archiveSummary25[data-kind=member] .portrait21,
+body.studio #previewViewport25 #preview21[data-kind=member] .portrait21{overflow:hidden}
+body.catalog21 #summary21 .archiveSummary25[data-kind=member] .portrait21 img,
+body.studio #previewViewport25 #preview21[data-kind=member] .portrait21 img{
+ left:50%;right:auto;width:118%;max-width:none;height:100%;object-fit:contain;
+ transform:translate(calc(-50% + var(--photo-x)),var(--photo-y)) scale(var(--photo-scale));
+ transform-origin:center bottom;
+}
+body.catalog21 #summary21 .archiveSummary25[data-kind=member] .summaryBody21,
+body.studio #previewViewport25 #preview21[data-kind=member] .summaryBody21{padding-left:6px}
+body.studio #previewViewport25[data-mode=pc] #preview21[data-kind=member]{
+ --member-photo-width:26%;--photo-scale:var(--photo-pc-scale,1);--photo-x:var(--photo-pc-x,0%);--photo-y:var(--photo-pc-y,0%);min-height:250px
+}
+body.studio #previewViewport25[data-mode=pc] #preview21[data-kind=member] .portrait21 img{width:157.7%}
+body.studio #previewViewport25[data-mode=pc] #preview21[data-kind=member] .summaryBody21{padding-left:10px}
+@media(min-width:700px){
+ body.catalog21 #summary21 .archiveSummary25[data-kind=member]{
+  --member-photo-width:26%;--photo-scale:var(--photo-pc-scale,1);--photo-x:var(--photo-pc-x,0%);--photo-y:var(--photo-pc-y,0%);min-height:250px
  }
- :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member] .portrait21{overflow:hidden}
- :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member] .portrait21 img{
-  left:50%;right:auto;width:157.7%;max-width:none;height:100%;object-fit:contain;
-  transform:translate(calc(-50% + var(--photo-x,0%)),var(--photo-y,0%)) scale(var(--photo-scale,1));
-  transform-origin:center bottom;
- }
+ body.catalog21 #summary21 .archiveSummary25[data-kind=member] .portrait21 img{width:157.7%}
+ body.catalog21 #summary21 .archiveSummary25[data-kind=member] .summaryBody21{padding-left:10px}
 }
