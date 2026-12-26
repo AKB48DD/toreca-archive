@@ -1,4 +1,4 @@
-import{renderArchiveSummary,renderArchiveAvatar,getPhotoDrafts,applyPhotoPositions,analyzePhotoBounds,fitPhoto,photoDefault}from './archive-summary.js?v=300';
+import{renderArchiveSummary,renderArchiveAvatar,getPhotoDrafts,applyPhotoPositions,analyzePhotoBounds,fitPhoto,photoDefault}from './archive-summary.js?v=301';
 import{groups,members,defaultColors}from './palette.js?v=217';
 import{el,flatten,loadMeta,saveMeta,deleteMeta,metaURL,upload,approve,verify,photo,imageOK}from './db.js?v=300';
 const $=id=>document.getElementById(id),unique=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));let packs=[],rows=[],tab='home',ready=false,busy=false,initTask=null;const names=['home','pack','cards','design'];
