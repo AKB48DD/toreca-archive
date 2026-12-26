@@ -27,7 +27,7 @@
 :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25) .rarity21 .stars{font-size:12px;color:#bd8b24;letter-spacing:-.06em}
 :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25) .track21{height:7px;background:#93838d24;border-radius:10px;overflow:hidden}
 :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25) .track21 i{display:block;height:100%;background:var(--bar-color,#b94f8b);border-radius:10px}
-@container summary25 (min-width:660px){
+@container summary25 (min-width:580px){
  :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25){grid-template-columns:minmax(0,41%) minmax(0,59%);margin-bottom:24px}
  :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=group],:is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=member]{min-height:230px}
  :is(.catalog21 .archiveSummary25,.studio #preview21.archiveSummary25)[data-kind=pack]{grid-template-rows:110px auto}
@@ -47,7 +47,7 @@
 .archiveAvatarViewport25 .avatarTile21 .avatar21{width:58px;height:58px;border-radius:50%;font-size:10px}
 .archiveAvatarViewport25 .avatarTile21 small{font-size:11px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
 .archiveAvatarViewport25 .avatarTile21.chosen .avatar21{outline:2px solid #a63d72;outline-offset:2px}
-@container avatar25 (min-width:660px){
+@container avatar25 (min-width:580px){
  .archiveAvatarViewport25 .avatarTile21{flex-basis:79px}
  .archiveAvatarViewport25 .avatarTile21 .avatar21{width:68px;height:68px}
 }
@@ -57,10 +57,10 @@
 .studio .previewModes25 button{padding:8px 15px;font-size:12px}
 .studio .previewModes25 button[aria-pressed=true]{background:#fce8f1;border-color:#c16b99;color:#a63d72;font-weight:700}
 .studio .previewScroll25{overflow-x:auto;min-width:0;border-radius:10px;background:#f7f4f6;padding:12px 0}
-.studio #previewViewport25{width:710px;margin-inline:auto;background:white}
+.studio #previewViewport25{width:612px;margin-inline:auto;background:white}
 .studio #previewViewport25[data-mode=mobile]{width:362px}
 .studio #previewViewport25 .avatarSample21{display:flex;justify-content:flex-start;padding:5px 3px 7px;margin:0 0 14px}
-@container avatar25 (min-width:660px){.studio #previewViewport25 .avatarSample21{margin-bottom:20px}}
+@container avatar25 (min-width:580px){.studio #previewViewport25 .avatarSample21{margin-bottom:20px}}
 .studio #previewViewport25 #preview21{margin-bottom:0}
 
 /* V2.5.2 · independent mobile/PC coordinates and explicit device layout.
@@ -125,3 +125,13 @@ body.studio #previewViewport25[data-mode=mobile] #preview21[data-kind=group][dat
 body.catalog21 #summary21 .archiveSummary25[data-kind=group] .summaryBody21{padding-left:10px}
 body.catalog21 #summary21 .archiveSummary25[data-kind=group][data-photo-pc-mode=auto] .portrait21 img{left:0;right:auto;top:auto;bottom:calc((100% - var(--auto-raw-height) * var(--auto-visible-height))/2 - var(--auto-raw-height) * var(--auto-pad));height:var(--auto-raw-height);width:auto;max-width:none;max-height:none;object-fit:contain;transform:translateX(var(--auto-shift));transform-origin:left bottom}
 }
+
+/* V2.5.5: compact PC, independent mobile settings. */
+@media(min-width:700px){
+ body.catalog21{--catalog-width24:640px}
+ body.catalog21 .catalogDock24{max-width:620px}
+ body.catalog21 #summary21 .archiveSummary25:is([data-kind=group],[data-kind=member]){min-height:272px}
+}
+body.studio #previewViewport25[data-mode=pc] #preview21:is([data-kind=group],[data-kind=member]){min-height:272px}
+body.catalog21 #selector21{scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain}
+body.catalog21 #selector21::-webkit-scrollbar{display:none;width:0;height:0}

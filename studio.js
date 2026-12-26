@@ -1,4 +1,4 @@
-import{renderArchiveSummary,renderArchiveAvatar,getPhotoDrafts,applyPhotoPositions,analyzePhotoBounds,fitPhoto,photoDefault}from './archive-summary.js?v=254';
+import{renderArchiveSummary,renderArchiveAvatar,getPhotoDrafts,applyPhotoPositions,analyzePhotoBounds,fitPhoto,photoDefault}from './archive-summary.js?v=255';
 import{groups,members,defaultColors}from './palette.js?v=217';
 import{el,flatten,loadMeta,saveMeta,deleteMeta,metaURL,upload,approve,verify,photo,imageOK}from './db.js?v=21';
 const $=id=>document.getElementById(id),unique=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));let packs=[],rows=[],tab='home',ready=false,busy=false,initTask=null;const names=['home','pack','cards','design'];
@@ -40,7 +40,7 @@ function initPreviewModes(){
   photoMode=mode;$('previewViewport25').dataset.mode=mode;
   for(let id of ['previewPC25','editPC252'])$(id).setAttribute('aria-pressed',String(mode==='pc'));
   for(let id of ['previewMobile25','editMobile252'])$(id).setAttribute('aria-pressed',String(mode==='mobile'));
-  $('previewSize25').textContent=mode==='pc'?'PC · 도감 본문 710px':'모바일 · 390px 화면 기준 (본문 362px)';
+  $('previewSize25').textContent=mode==='pc'?'PC · 도감 본문 612px':'모바일 · 390px 화면 기준 (본문 362px)';
   loadPhotoInputs();adjust();
  };
  for(let id of ['previewPC25','editPC252'])$(id).onclick=()=>setMode('pc');

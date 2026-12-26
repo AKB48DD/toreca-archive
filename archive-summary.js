@@ -38,7 +38,7 @@ export async function analyzePhotoBounds(src){
 export function fitPhoto(bounds,mode,kind='member'){
  if(!bounds)return undefined;
  const {x,y,w,h,aspect,status}=bounds;
- const group=kind==='group', [refW,refH,min,max]=mode==='pc'?[710,250,18,group?48:43]:[362,196,24,group?48:46];
+ const group=kind==='group', [refW,refH,min,max]=mode==='pc'?[612,272,18,group?48:43]:[362,196,24,group?48:46];
  const height=group?100:94,gap=group?0.8:2.8;
  const visibleWidth=aspect*w/h*refH*height/refW;
  const info_start=Math.round(clamp(visibleWidth+gap,min,max,photoDefault(mode,kind))*10)/10;
